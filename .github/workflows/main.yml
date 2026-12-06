@@ -1,88 +1,39 @@
-<resources>
-    <string name="app_name">REUIP Mobile</string>
+name: Build REUIP Mobile APK
 
-    <string name="connect">Connect</string>
-    <string name="disconnect">Disconnect</string>
-    <string name="connected">Connected</string>
-    <string name="disconnected">Disconnected</string>
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, main ]
 
-    <string name="settings">Settings</string>
-    <string name="reset_settings">Reset settings</string>
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
-    <string name="dark_theme">Dark theme</string>
-    <string name="language">Language</string>
-    <string name="system_default">System default</string>
-    <string name="english">English</string>
-    <string name="russian">Russian</string>
+      - name: Force init submodules
+        run: git submodule update --init --recursive
 
-    <string name="mode">Mode</string>
-    <string name="vpn">VPN</string>
-    <string name="proxy">Proxy</string>
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
 
-    <string name="dns">DNS</string>
-    <string name="ip">IP</string>
-    <string name="port">Port</string>
+      - name: Install NDK and CMake
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"
 
-    <string name="applist_type">App list</string>
-    <string name="applist_disable">Disable</string>
-    <string name="applist_blacklist">Blacklist</string>
-    <string name="applist_whitelist">Whitelist</string>
-    <string name="apps">Apps</string>
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
-    <string name="byedpi_desync_method_setting">Desync method</string>
-    <string name="byedpi_split_position_setting">Split position</string>
-    <string name="byedpi_split_at_host_setting">Split at host</string>
-    <string name="byedpi_ttl_setting">TTL</string>
-    <string name="byedpi_fake_packet_setting">Fake packet</string>
-    <string name="byedpi_tlsrec_setting">TLS record split</string>
-    <string name="byedpi_tlsrec_position_setting">TLS record split position</string>
-    <string name="byedpi_tlsrec_at_sni_setting">Split TLS record at SNI</string>
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --stacktrace
 
-    <string name="version">Version</string>
-    <string name="source_code_link">Source code</string>
-    <string name="byedpi_readme_link">What does all of this mean?</string>
-
-    <string name="failed_to_start">Failed to start %1$s</string>
-    <string name="vpn_channel_name">VPN</string>
-    <string name="proxy_channel_name">Proxy</string>
-    <string name="notification_title">REUIP Mobile</string>
-    <string name="vpn_notification_content">REUIP is running</string>
-    <string name="proxy_notification_content">Proxy is running</string>
-
-    <string name="general_category">General</string>
-    <string name="byedpi_category">REUIP Engine</string>
-    <string name="about_category">About</string>
-
-    <string name="command_line_editor">Command line editor</string>
-    <string name="ui_editor">UI editor</string>
-    <string name="use_command_line_settings">Use command line settings</string>
-
-    <string name="desync_http">Desync HTTP</string>
-    <string name="desync_https">Desync HTTPS</string>
-    <string name="desync_udp">Desync UDP</string>
-    <string name="oob_data">OOB Data</string>
-    <string name="sni_of_fake_packet">SNI of fake packet</string>
-    <string name="byedpi_proxy">Proxy</string>
-    <string name="byedpi_desync">Desync</string>
-    <string name="command_line_arguments">Command line arguments</string>
-    <string name="byedpi_hosts_mode_setting">Hosts</string>
-    <string name="byedpi_hosts_blacklist_setting">Hosts blacklist</string>
-    <string name="byedpi_hosts_whitelist_setting">Hosts whitelist</string>
-    <string name="byedpi_tcp_fast_open_setting">TCP Fast Open</string>
-    <string name="byedpi_udp_fake_count">UDP fake count</string>
-    <string name="ipv6_setting">IPv6</string>
-    <string name="byedpi_fake_offset_setting">Fake offset</string>
-    <string name="byedpi_drop_sack_setting">Drop SACK</string>
-
-    <string name="desync_udp_category">UDP</string>
-    <string name="desync_http_category">HTTP</string>
-    <string name="desync_https_category">HTTPS</string>
-    <string name="byedpi_protocols_category">Protocols</string>
-    <string name="byedpi_protocols_hint">Uncheck all to desync all traffic</string>
-    <string name="byedpi_host_mixed_case_setting">Host mixed case</string>
-    <string name="byedpi_domain_mixed_case_setting">Domain mixed case</string>
-    <string name="byedpi_host_remove_spaces_setting">Host remove spaces</string>
-    <string name="byedpi_desync_http_category">HTTP</string>
-    <string name="byedpi_desync_https_category">HTTPS</string>
-    <string name="byedpi_desync_udp_category">UDP</string>
-</resources>
+      - name: Upload REUIP-Mobile.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: REUIP-Mobile-APK
+          path: app/build/outputs/apk/debug/*.apk
