@@ -39,18 +39,18 @@
     <string name="byedpi_tlsrec_at_sni_setting">Split TLS record at SNI</string>
 
     <string name="version">Version</string>
-    <string name="source_code_link">REUIP Mobile // by Reud-gg</string>
+    <string name="source_code_link">Source code</string>
     <string name="byedpi_readme_link">What does all of this mean?</string>
 
     <string name="failed_to_start">Failed to start %1$s</string>
     <string name="vpn_channel_name">VPN</string>
     <string name="proxy_channel_name">Proxy</string>
     <string name="notification_title">REUIP Mobile</string>
-    <string name="vpn_notification_content">REUIP Bypass is running</string>
+    <string name="vpn_notification_content">REUIP is running</string>
     <string name="proxy_notification_content">Proxy is running</string>
 
     <string name="general_category">General</string>
-    <string name="byedpi_category">REUIP Engine (by Reud-gg)</string>
+    <string name="byedpi_category">REUIP Engine</string>
     <string name="about_category">About</string>
 
     <string name="command_line_editor">Command line editor</string>
@@ -79,4 +79,10 @@
     <string name="desync_https_category">HTTPS</string>
     <string name="byedpi_protocols_category">Protocols</string>
     <string name="byedpi_protocols_hint">Uncheck all to desync all traffic</string>
+    <string name="byedpi_host_mixed_case_setting">Host mixed case</string>
+    <string name="byedpi_domain_mixed_case_setting">Domain mixed case</string>
+    <string name="byedpi_host_remove_spaces_setting">Host remove spaces</string>
+    <string name="byedpi_desync_http_category">HTTP</string>
+    <string name="byedpi_desync_https_category">HTTPS</string>
+    <string name="byedpi_desync_udp_category">UDP</string>
 </resources>
